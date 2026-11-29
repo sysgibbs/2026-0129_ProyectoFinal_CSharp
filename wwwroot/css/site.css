@@ -1,31 +1,209 @@
-html {
-  font-size: 14px;
+/* =========================================
+   TEMA CLARO INVERTIDO - LUMIERECINE
+   ========================================= */
+
+:root {
+    --bg-base: #F6F1F7; /* Lavanda pálido casi blanco para el fondo general */
+    --bg-surface: #FFFFFF; /* Blanco puro para tarjetas, tabla e inputs (da limpieza) */
+    --bg-elevated: #ECE3F0; /* Lavanda suave para encabezados de tabla y hover */
+    --bg-navbar: #3F334D; /* Ciruela oscuro en la barra superior para anclar la pantalla */
+    --border-subtle: #D5C5DE; /* Borde lila suave */
+    --text-main: #221823; /* Ciruela muy oscuro (más elegante que el negro puro) */
+    --text-muted: #6B5675; /* Morado medio para metadatos y subtítulos */
+    --accent-primary: #7E61A0; /* Violeta principal */
+    --accent-hover: #5E4670; /* Violeta profundo al pasar el mouse */
+    --accent-gold: #F9ECCC; /* Crema para destacar la marca en el navbar */
 }
 
-@media (min-width: 768px) {
-  html {
-    font-size: 16px;
-  }
-}
-
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
-}
-
-html {
-  position: relative;
-  min-height: 100%;
-}
-
+/* Fondo General y Texto */
 body {
-  margin-bottom: 60px;
+    background-color: var(--bg-base) !important;
+    color: var(--text-main) !important;
 }
 
-.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
-  color: var(--bs-secondary-color);
-  text-align: end;
+/* Navbar (Oscuro para contrastar y dar estructura) y Footer */
+.navbar {
+    background-color: var(--bg-navbar) !important;
+    border-bottom: 2px solid var(--accent-primary) !important;
 }
 
-.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
-  text-align: start;
+.navbar-brand {
+    color: var(--accent-gold) !important;
+    font-weight: 600;
 }
+
+.navbar .nav-link, .navbar .btn-link {
+    color: #E6DCEB !important;
+}
+
+    .navbar .nav-link:hover, .navbar .nav-link.active {
+        color: var(--accent-gold) !important;
+    }
+
+.footer {
+    background-color: var(--bg-surface) !important;
+    border-top: 1px solid var(--border-subtle) !important;
+    color: var(--text-muted) !important;
+}
+
+/* Enlaces generales fuera del navbar */
+a {
+    color: var(--accent-primary) !important;
+}
+
+    a:hover {
+        color: var(--accent-hover) !important;
+    }
+
+/* Tarjetas */
+.card {
+    background-color: var(--bg-surface) !important;
+    border: 1px solid var(--border-subtle) !important;
+    color: var(--text-main) !important;
+    box-shadow: 0 2px 6px rgba(63, 51, 77, 0.05);
+}
+
+.card-header, .card-footer {
+    background-color: var(--bg-elevated) !important;
+    border-color: var(--border-subtle) !important;
+    color: var(--text-main) !important;
+}
+
+/* Botones Principales */
+.btn-primary, .btn-success {
+    background-color: var(--accent-primary) !important;
+    border-color: var(--accent-primary) !important;
+    color: #FFFFFF !important;
+    font-weight: 500;
+}
+
+    .btn-primary:hover, .btn-success:hover {
+        background-color: var(--accent-hover) !important;
+        border-color: var(--accent-hover) !important;
+    }
+
+.btn-secondary {
+    background-color: var(--bg-elevated) !important;
+    border-color: var(--border-subtle) !important;
+    color: var(--text-main) !important;
+}
+
+    .btn-secondary:hover {
+        background-color: #DFD2E6 !important;
+    }
+
+/* =========================================
+   TABLAS CLARAS Y LIMPIAS
+   ========================================= */
+.table {
+    --bs-table-bg: transparent !important;
+    --bs-table-color: var(--text-main) !important;
+    background-color: var(--bg-surface) !important;
+    border: 1px solid var(--border-subtle) !important;
+    border-radius: 6px;
+    overflow: hidden;
+    vertical-align: middle;
+}
+
+    .table thead th {
+        background-color: var(--bg-elevated) !important;
+        color: var(--accent-hover) !important;
+        font-size: 0.85rem;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        border-bottom: 1px solid var(--border-subtle) !important;
+        padding: 0.85rem 1rem;
+    }
+
+    .table > tbody > tr > td {
+        background-color: var(--bg-surface) !important;
+        color: var(--text-main) !important;
+        border-bottom: 1px solid var(--border-subtle) !important;
+        padding: 0.75rem 1rem;
+    }
+
+.table-striped > tbody > tr:nth-of-type(odd) > td {
+    background-color: #FAF7FB !important;
+}
+
+.table-hover > tbody > tr:hover > td {
+    background-color: var(--bg-elevated) !important;
+}
+
+/* Botones de Acción en Tablas (Tonos suaves sobre claro) */
+/* =========================================
+   ACCIONES DE TABLA Y ESTADOS SEMÁNTICOS
+   ========================================= */
+
+/* Detalles / Ver (Neutro pizarra: acción segura de lectura) */
+.btn-info {
+    background-color: #F1F3F5 !important;
+    border: 1px solid #CED4DA !important;
+    color: #343A40 !important;
+}
+
+    .btn-info:hover {
+        background-color: #495057 !important;
+        border-color: #495057 !important;
+        color: #FFFFFF !important;
+    }
+
+/* Editar (Ámbar sobrio: modificación) */
+.btn-warning {
+    background-color: #FFF8E6 !important;
+    border: 1px solid #E6C875 !important;
+    color: #7A5800 !important;
+}
+
+    .btn-warning:hover {
+        background-color: #D99B00 !important;
+        border-color: #D99B00 !important;
+        color: #FFFFFF !important;
+    }
+
+/* Eliminar (Carmesí estándar desaturado: acción destructiva) */
+.btn-danger {
+    background-color: #FDF2F2 !important;
+    border: 1px solid #E5A9A9 !important;
+    color: #9B2C2C !important;
+}
+
+    .btn-danger:hover {
+        background-color: #C53030 !important;
+        border-color: #C53030 !important;
+        color: #FFFFFF !important;
+    }
+
+/* Badges de Estado (Semántica real: verde para activo, gris para inactivo) */
+.badge.bg-success {
+    background-color: #E6F4EA !important;
+    color: #1E6F3D !important;
+    border: 1px solid #B7DFC2 !important;
+    font-weight: 500;
+}
+
+.badge.bg-secondary {
+    background-color: #EFEBF2 !important;
+    color: #5E4670 !important;
+    border: 1px solid #D5C5DE !important;
+    font-weight: 500;
+}
+
+/* Badges */
+.badge.bg-success {
+    background-color: #ECE3F0 !important;
+    color: var(--accent-hover) !important;
+    border: 1px solid #C8B5DA;
+}
+
+/* Formularios e Inputs */
+.form-control, .form-select {
+    background-color: var(--bg-surface) !important;
+    border: 1px solid var(--border-subtle) !important;
+    color: var(--text-main) !important;
+}
+
+    .form-control:focus, .form-select:focus {
+        border-color: var(--accent-primary) !important;
+        box-shadow: 0 0 0 0.2rem rgba(126, 97, 160, 0.2) !important;
+    }

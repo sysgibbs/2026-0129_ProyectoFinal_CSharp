@@ -1,0 +1,80 @@
+﻿@model CineMVC.ViewModels.ReporteIngresosViewModel
+@{
+    ViewData["Title"] = "Reporte de Ingresos";
+}
+
+<h1>Reporte de Ingresos Diarios</h1>
+<hr />
+
+<div class="row mb-4">
+    <div class="col-md-4">
+        <form asp-action="IngresosDiarios" method="get" class="d-flex align-items-center">
+            <label class="fw-bold me-2">Fecha:</label>
+            <input type="date" name="fecha" class="form-control me-2" value="@Model.FechaFiltro.ToString("yyyy-MM-dd")" />
+            <button type="submit" class="btn btn-primary">Buscar</button>
+        </form>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-6">
+        <div class="card bg-success text-white shadow">
+            <div class="card-body">
+                <h5 class="card-title">Ingresos Totales del Día</h5>
+                <h2 class="display-5">@Model.TotalIngresos.ToString("C")</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card bg-info text-white shadow">
+            <div class="card-body">
+                <h5 class="card-title">Entradas Vendidas</h5>
+                <h2 class="display-5">@Model.TotalEntradas <span class="fs-4">boletos</span></h2>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card shadow">
+    <div class="card-header bg-dark text-white">
+        <h5 class="mb-0">Detalle de Transacciones (@Model.FechaFiltro.ToString("dd/MM/yyyy"))</h5>
+    </div>
+    <div class="card-body p-0">
+        <table class="table table-striped mb-0">
+            <thead>
+                <tr>
+                    <th>Hora</th>
+                    <th>Código</th>
+                    <th>Cliente</th>
+                    <th>Cajero</th>
+                    <th>Método</th>
+                    <th>Entradas</th>
+                    <th>Total</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (!Model.Ventas.Any())
+                {
+                    <tr>
+                        <td colspan="7" class="text-center text-muted py-4">No hay ventas registradas en esta fecha.</td>
+                    </tr>
+                }
+                else
+                {
+                    @foreach (var venta in Model.Ventas)
+                    {
+                        <tr>
+                            <td>@venta.FechaVenta.ToString("hh:mm tt")</td>
+                            <td><strong>@venta.CodigoConfirmacion</strong></td>
+                            <td>@venta.Cliente.Persona.Nombre @venta.Cliente.Persona.Apellido</td>
+                            <td>@venta.Empleado.Persona.Nombre</td>
+                            <td>@venta.MetodoPago</td>
+                            <td>@venta.Entradas.Count</td>
+                            <td class="fw-bold text-success">@venta.MontoTotal.ToString("C")</td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

@@ -1,5 +1,7 @@
 ﻿@model CineMVC.ViewModels.EmpleadoFormViewModel
-@{ ViewData["Title"] = "Editar Empleado"; }
+@{
+    ViewData["Title"] = "Editar Empleado";
+}
 
 <h1>Editar Empleado</h1>
 <hr />
@@ -57,4 +59,9 @@
         </form>
     </div>
 </div>
-@section Scripts { @{await Html.RenderPartialAsync("_ValidationScriptsPartial");} }
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+}
