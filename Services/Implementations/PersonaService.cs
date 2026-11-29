@@ -16,17 +16,12 @@ namespace CineMVC.Services.Implementations
 
         public async Task<List<Persona>> GetAllAsync()
         {
-            return await _context.Personas
-                .AsNoTracking()
-                .OrderBy(p => p.Apellido)
-                .ToListAsync();
+            return await _context.Personas.AsNoTracking().OrderBy(p => p.Apellido).ToListAsync();
         }
 
         public async Task<Persona?> GetByIdAsync(int id)
         {
-            return await _context.Personas
-                .AsNoTracking()
-                .FirstOrDefaultAsync(p => p.Id == id);
+            return await _context.Personas.AsNoTracking().FirstOrDefaultAsync(p => p.Id == id);
         }
 
         public async Task CreateAsync(Persona persona)

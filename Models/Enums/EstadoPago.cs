@@ -1,6 +1,6 @@
 ﻿namespace CineMVC.Models.Enums
 {
-    public enum EstadoVenta
+    public enum EstadoPago
     { 
         Pagado = 1,
         Pendiente = 2,

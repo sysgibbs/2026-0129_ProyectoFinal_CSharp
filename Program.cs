@@ -20,6 +20,10 @@ builder.Services.AddDefaultIdentity<ApplicationUser>(options
 builder.Services.AddScoped<IPeliculaService, PeliculaService>();
 builder.Services.AddScoped<IPersonaService, PersonaService>();
 builder.Services.AddScoped<ISalaService, SalaService>();
+builder.Services.AddScoped<IClienteService, ClienteService>();
+builder.Services.AddScoped<IFuncionService, FuncionService>();
+builder.Services.AddScoped<IVentaService, VentaService>();
+builder.Services.AddScoped<IEmpleadoService, EmpleadoService>();
 
 
 var app = builder.Build();

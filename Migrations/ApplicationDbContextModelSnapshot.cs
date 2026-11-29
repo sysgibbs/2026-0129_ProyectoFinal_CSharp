@@ -330,7 +330,7 @@ namespace CineMVC.Migrations
                     b.Property<DateTime>("FechaVenta")
                         .HasColumnType("datetime2");
 
-                    b.Property<string>("MetodoVenta")
+                    b.Property<string>("MetodoPago")
                         .IsRequired()
                         .HasMaxLength(30)
                         .HasColumnType("nvarchar(30)");

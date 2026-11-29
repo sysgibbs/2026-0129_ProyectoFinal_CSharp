@@ -1,5 +1,4 @@
 ﻿@model IEnumerable<CineMVC.Models.Persona>
-
 @{
     ViewData["Title"] = "Directorio de Personas";
 }
@@ -17,6 +16,7 @@
             <th>Cédula</th>
             <th>Email</th>
             <th>Teléfono</th>
+            <th>Rol</th> <!-- NUEVA COLUMNA -->
             <th>Acciones</th>
         </tr>
     </thead>
@@ -28,6 +28,29 @@
                 <td>@item.Cedula</td>
                 <td>@item.Email</td>
                 <td>@item.Telefono</td>
+                <td>
+                    @{
+                        var esCliente = ((List<int>)ViewBag.ClientesIds).Contains(item.Id);
+                        var esEmpleado = ((List<int>)ViewBag.EmpleadosIds).Contains(item.Id);
+                    
+                        if (esCliente && esEmpleado)
+                        {
+                            <span class="badge bg-info text-dark">Cliente y Empleado</span>
+                        }
+                        else if (esCliente)
+                        {
+                            <span class="badge bg-success">Cliente</span>
+                        }
+                        else if (esEmpleado)
+                        {
+                            <span class="badge bg-warning text-dark">Empleado</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-secondary">Sin Rol</span>
+                        }
+                    }
+                </td>
                 <td>
                     <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-warning">Editar</a>
                     <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-info text-white">Detalles</a>

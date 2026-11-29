@@ -45,6 +45,31 @@ namespace CineMVC.Data
             {
                 await userManager.AddToRoleAsync(adminUser, RoleAdmin);
             }
+            const string cajeroEmail = "cajero@cine.com";
+            const string cajeroPassword = "Cajero123!";
+
+            var cajeroUser = await userManager.FindByEmailAsync(cajeroEmail);
+            if (cajeroUser == null)
+            {
+                cajeroUser = new ApplicationUser
+                {
+                    UserName = cajeroEmail,
+                    Email = cajeroEmail,
+                    EmailConfirmed = true
+                };
+
+                var resultCajero = await userManager.CreateAsync(cajeroUser, cajeroPassword);
+                if (!resultCajero.Succeeded)
+                {
+                    throw new Exception("No se pudo crear el usuario cajero: " +
+                        string.Join("; ", resultCajero.Errors.Select(e => e.Description)));
+                }
+            }
+
+            if (!await userManager.IsInRoleAsync(cajeroUser, RoleCajero))
+            {
+                await userManager.AddToRoleAsync(cajeroUser, RoleCajero);
+            }
         }
     }
 }

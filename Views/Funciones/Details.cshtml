@@ -1,0 +1,39 @@
+﻿@model CineMVC.Models.Funcion
+@{
+    ViewData["Title"] = "Detalles de Función";
+}
+<h1>Detalles de la Función</h1>
+<hr />
+<dl class="row">
+    <dt class="col-sm-3">Película</dt>
+    <dd class="col-sm-9">@Model.Pelicula.Titulo</dd>
+
+    <dt class="col-sm-3">Sala</dt>
+    <dd class="col-sm-9">@Model.Sala.Nombre</dd>
+
+    <dt class="col-sm-3">Fecha y Hora</dt>
+    <dd class="col-sm-9">@Model.FechaHora.ToString("dd/MM/yyyy hh:mm tt")</dd>
+
+    <dt class="col-sm-3">Precio Base</dt>
+    <dd class="col-sm-9">@Model.PrecioBase.ToString("C")</dd>
+
+    <dt class="col-sm-3">Estado</dt>
+    <dd class="col-sm-9">
+        @if (Model.Activa)
+        {
+            <span class="badge bg-success">Activa</span>
+        }
+        else
+        {
+
+            <span class="badge bg-danger">Inactiva</span>
+        }
+    </dd>
+</dl>
+<div>
+    @if (User.IsInRole("Admin"))
+    {
+        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">Editar</a> <span>|</span>
+    }
+    <a asp-action="Index" class="btn btn-secondary">Volver a la Lista</a>
+</div>

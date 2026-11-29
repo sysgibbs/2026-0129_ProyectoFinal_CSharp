@@ -19,9 +19,9 @@ namespace CineMVC.Models
         public decimal MontoTotal { get; set; }
 
         [Required, StringLength(30)]
-        public string MetodoVenta { get; set; } = string.Empty;
+        public string MetodoPago { get; set; } = string.Empty; 
 
-        public EstadoVenta Estado { get; set; } = EstadoVenta.Pagado;
+        public EstadoPago Estado { get; set; } = EstadoPago.Pagado;
 
         [Required, StringLength(50)]
         public string CodigoConfirmacion { get; set; } = string.Empty;

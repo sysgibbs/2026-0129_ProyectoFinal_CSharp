@@ -1,0 +1,20 @@
+﻿@model CineMVC.Models.Cliente
+@{
+    ViewData["Title"] = "Detalles de Cliente";
+}
+<h1>Detalles del Cliente</h1>
+<hr />
+<dl class="row">
+    <dt class="col-sm-3">ID de Cliente</dt>
+    <dd class="col-sm-9">@Model.Id</dd>
+
+    <dt class="col-sm-3">ID de Persona Asociada</dt>
+    <dd class="col-sm-9">@Model.PersonaId</dd>
+
+    <dt class="col-sm-3">Fecha de Registro</dt>
+    <dd class="col-sm-9">@Model.FechaRegistro.ToString("dd/MM/yyyy HH:mm")</dd>
+</dl>
+<div>
+    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">Editar</a> |
+    <a asp-action="Index" class="btn btn-secondary">Volver a la Lista</a>
+</div>
