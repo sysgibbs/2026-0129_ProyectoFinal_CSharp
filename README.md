@@ -25,11 +25,6 @@ Este sistema resuelve la automatización de la taquilla de un cine: administraci
 | **Cajero** | Operatividad diaria: Registro de Clientes, Venta de Boletos y Reportes Diarios | `cajero@cine.com` / `Cajero123!` |
 | **Invitado** | Acceso público: Consulta de Cartelera y Compra Web | N/A (Público) |
 
-## Video explicativo del proyecto:
-
-[Ver video](https://www.youtube.com/watch?v=GhQdlIFylQ8&t=12301s)
-## Video explicativo del proyecto:
-[Ver video](https://www.youtube.com/watch?v=GhQdlIFylQ8&t=12301s)
 
 ## Video explicativo del proyecto:
 [Ver video](https://www.youtube.com/watch?v=GhQdlIFylQ8&t=12301s)
