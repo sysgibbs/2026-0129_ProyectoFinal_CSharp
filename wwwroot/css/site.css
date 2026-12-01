@@ -1,27 +1,58 @@
+
 /* =========================================
-   TEMA CLARO INVERTIDO - LUMIERECINE
+   LUMIERECINE - ESTILOS GENERALES
+   Tema claro: Lavanda y Ciruela
    ========================================= */
 
 :root {
-    --bg-base: #F6F1F7; /* Lavanda pálido casi blanco para el fondo general */
-    --bg-surface: #FFFFFF; /* Blanco puro para tarjetas, tabla e inputs (da limpieza) */
-    --bg-elevated: #ECE3F0; /* Lavanda suave para encabezados de tabla y hover */
-    --bg-navbar: #3F334D; /* Ciruela oscuro en la barra superior para anclar la pantalla */
-    --border-subtle: #D5C5DE; /* Borde lila suave */
-    --text-main: #221823; /* Ciruela muy oscuro (más elegante que el negro puro) */
-    --text-muted: #6B5675; /* Morado medio para metadatos y subtítulos */
-    --accent-primary: #7E61A0; /* Violeta principal */
-    --accent-hover: #5E4670; /* Violeta profundo al pasar el mouse */
-    --accent-gold: #F9ECCC; /* Crema para destacar la marca en el navbar */
+    --bg-base: #F6F1F7;
+    --bg-surface: #FFFFFF;
+    --bg-elevated: #ECE3F0;
+    --bg-navbar: #3F334D;
+    --border-subtle: #D5C5DE;
+    --text-main: #221823;
+    --text-muted: #6B5675;
+    --accent-primary: #7E61A0;
+    --accent-hover: #5E4670;
+    --accent-gold: #F9ECCC;
 }
 
-/* Fondo General y Texto */
+/* =========================================
+   ESTRUCTURA GENERAL
+   ========================================= */
+
+html {
+    min-height: 100%;
+}
+
 body {
-    background-color: var(--bg-base) !important;
-    color: var(--text-main) !important;
+    min-height: 100vh;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--bg-base);
+    color: var(--text-main);
 }
 
-/* Navbar (Oscuro para contrastar y dar estructura) y Footer */
+header {
+    flex-shrink: 0;
+}
+
+body > .container {
+    width: 100%;
+    flex: 1 0 auto;
+}
+
+main {
+    display: block;
+    width: 100%;
+    padding-bottom: 20px;
+}
+
+/* =========================================
+   BARRA DE NAVEGACIÓN
+   ========================================= */
+
 .navbar {
     background-color: var(--bg-navbar) !important;
     border-bottom: 2px solid var(--accent-primary) !important;
@@ -29,55 +60,98 @@ body {
 
 .navbar-brand {
     color: var(--accent-gold) !important;
-    font-weight: 600;
+    font-weight: 700;
 }
 
-.navbar .nav-link, .navbar .btn-link {
+.navbar .nav-link,
+.navbar .btn-link {
     color: #E6DCEB !important;
 }
 
-    .navbar .nav-link:hover, .navbar .nav-link.active {
+    .navbar .nav-link:hover,
+    .navbar .nav-link.active,
+    .navbar .btn-link:hover {
         color: var(--accent-gold) !important;
     }
 
-.footer {
-    background-color: var(--bg-surface) !important;
-    border-top: 1px solid var(--border-subtle) !important;
-    color: var(--text-muted) !important;
+.navbar-toggler {
+    border-color: var(--border-subtle) !important;
 }
 
-/* Enlaces generales fuera del navbar */
+    .navbar-toggler:focus {
+        box-shadow: none !important;
+    }
+
+.navbar-toggler-icon {
+    filter: invert(1);
+}
+
+/* =========================================
+   ENLACES
+   ========================================= */
+
 a {
-    color: var(--accent-primary) !important;
+    color: var(--accent-primary);
+    text-decoration: none;
 }
 
     a:hover {
-        color: var(--accent-hover) !important;
+        color: var(--accent-hover);
+        text-decoration: underline;
     }
 
-/* Tarjetas */
+/* =========================================
+   FOOTER
+   ========================================= */
+
+footer.footer {
+    position: static !important;
+    bottom: auto !important;
+    width: 100%;
+    min-height: 65px;
+    flex-shrink: 0;
+    margin-top: auto;
+    padding: 20px 0 !important;
+    white-space: normal;
+    line-height: normal;
+    background-color: var(--bg-surface) !important;
+    border-top: 1px solid var(--border-subtle) !important;
+    color: var(--text-muted) !important;
+    text-align: center;
+}
+
+/* =========================================
+   TARJETAS GENERALES
+   ========================================= */
+
 .card {
     background-color: var(--bg-surface) !important;
     border: 1px solid var(--border-subtle) !important;
+    border-radius: 5px !important;
     color: var(--text-main) !important;
-    box-shadow: 0 2px 6px rgba(63, 51, 77, 0.05);
+    box-shadow: none !important;
 }
 
-.card-header, .card-footer {
+.card-header,
+.card-footer {
     background-color: var(--bg-elevated) !important;
     border-color: var(--border-subtle) !important;
     color: var(--text-main) !important;
 }
 
-/* Botones Principales */
-.btn-primary, .btn-success {
+/* =========================================
+   BOTONES
+   ========================================= */
+
+.btn-primary,
+.btn-success {
     background-color: var(--accent-primary) !important;
     border-color: var(--accent-primary) !important;
     color: #FFFFFF !important;
-    font-weight: 500;
 }
 
-    .btn-primary:hover, .btn-success:hover {
+    .btn-primary:hover,
+    .btn-success:hover {
         background-color: var(--accent-hover) !important;
         border-color: var(--accent-hover) !important;
     }
@@ -92,16 +166,53 @@ a {
         background-color: #DFD2E6 !important;
     }
 
+.btn-info {
+    background-color: #F1F3F5 !important;
+    border: 1px solid #CED4DA !important;
+    color: #343A40 !important;
+}
+
+    .btn-info:hover {
+        background-color: #495057 !important;
+        color: #FFFFFF !important;
+    }
+
+.btn-warning {
+    background-color: #FFF8E6 !important;
+    border: 1px solid #E6C875 !important;
+    color: #7A5800 !important;
+}
+
+    .btn-warning:hover {
+        background-color: #D99B00 !important;
+        color: #FFFFFF !important;
+    }
+
+.btn-danger {
+    background-color: #FDF2F2 !important;
+    border: 1px solid #E5A9A9 !important;
+    color: #9B2C2C !important;
+}
+
+    .btn-danger:hover {
+        background-color: #C53030 !important;
+        color: #FFFFFF !important;
+    }
+
 /* =========================================
-   TABLAS CLARAS Y LIMPIAS
+   TABLAS
    ========================================= */
+
 .table {
-    --bs-table-bg: transparent !important;
-    --bs-table-color: var(--text-main) !important;
+    --bs-table-bg: transparent;
+    --bs-table-color: var(--text-main);
+    --bs-table-striped-bg: #FAF7FB;
+    --bs-table-striped-color: var(--text-main);
+    --bs-table-hover-bg: var(--bg-elevated);
+    --bs-table-hover-color: var(--text-main);
     background-color: var(--bg-surface) !important;
+    color: var(--text-main) !important;
     border: 1px solid var(--border-subtle) !important;
-    border-radius: 6px;
-    overflow: hidden;
     vertical-align: middle;
 }
 
@@ -112,14 +223,14 @@ a {
         text-transform: uppercase;
         letter-spacing: 0.04em;
         border-bottom: 1px solid var(--border-subtle) !important;
-        padding: 0.85rem 1rem;
+        padding: 12px 15px;
     }
 
     .table > tbody > tr > td {
         background-color: var(--bg-surface) !important;
         color: var(--text-main) !important;
         border-bottom: 1px solid var(--border-subtle) !important;
-        padding: 0.75rem 1rem;
+        padding: 10px 15px;
     }
 
 .table-striped > tbody > tr:nth-of-type(odd) > td {
@@ -130,51 +241,10 @@ a {
     background-color: var(--bg-elevated) !important;
 }
 
-/* Botones de Acción en Tablas (Tonos suaves sobre claro) */
 /* =========================================
-   ACCIONES DE TABLA Y ESTADOS SEMÁNTICOS
+   ESTADOS Y BADGES
    ========================================= */
 
-/* Detalles / Ver (Neutro pizarra: acción segura de lectura) */
-.btn-info {
-    background-color: #F1F3F5 !important;
-    border: 1px solid #CED4DA !important;
-    color: #343A40 !important;
-}
-
-    .btn-info:hover {
-        background-color: #495057 !important;
-        border-color: #495057 !important;
-        color: #FFFFFF !important;
-    }
-
-/* Editar (Ámbar sobrio: modificación) */
-.btn-warning {
-    background-color: #FFF8E6 !important;
-    border: 1px solid #E6C875 !important;
-    color: #7A5800 !important;
-}
-
-    .btn-warning:hover {
-        background-color: #D99B00 !important;
-        border-color: #D99B00 !important;
-        color: #FFFFFF !important;
-    }
-
-/* Eliminar (Carmesí estándar desaturado: acción destructiva) */
-.btn-danger {
-    background-color: #FDF2F2 !important;
-    border: 1px solid #E5A9A9 !important;
-    color: #9B2C2C !important;
-}
-
-    .btn-danger:hover {
-        background-color: #C53030 !important;
-        border-color: #C53030 !important;
-        color: #FFFFFF !important;
-    }
-
-/* Badges de Estado (Semántica real: verde para activo, gris para inactivo) */
 .badge.bg-success {
     background-color: #E6F4EA !important;
     color: #1E6F3D !important;
@@ -185,25 +255,276 @@ a {
 .badge.bg-secondary {
     background-color: #EFEBF2 !important;
     color: #5E4670 !important;
-    border: 1px solid #D5C5DE !important;
+    border: 1px solid var(--border-subtle) !important;
     font-weight: 500;
 }
 
-/* Badges */
-.badge.bg-success {
-    background-color: #ECE3F0 !important;
-    color: var(--accent-hover) !important;
-    border: 1px solid #C8B5DA;
+.badge.bg-danger {
+    background-color: #FDF2F2 !important;
+    color: #9B2C2C !important;
+    border: 1px solid #E5A9A9 !important;
+    font-weight: 500;
 }
 
-/* Formularios e Inputs */
-.form-control, .form-select {
+/* =========================================
+   FORMULARIOS
+   ========================================= */
+
+.form-control,
+.form-select {
     background-color: var(--bg-surface) !important;
     border: 1px solid var(--border-subtle) !important;
     color: var(--text-main) !important;
 }
 
-    .form-control:focus, .form-select:focus {
-        border-color: var(--accent-primary) !important;
-        box-shadow: 0 0 0 0.2rem rgba(126, 97, 160, 0.2) !important;
+    .form-control::placeholder {
+        color: #9B8AA2;
     }
+
+    .form-control:focus,
+    .form-select:focus {
+        border-color: var(--accent-primary) !important;
+        box-shadow: 0 0 0 0.15rem rgba(126, 97, 160, 0.15) !important;
+    }
+
+.form-label {
+    color: var(--text-main);
+    font-weight: 500;
+}
+
+/* =========================================
+   ALERTAS
+   ========================================= */
+
+.alert-success {
+    background-color: #E6F4EA;
+    border-color: #B7DFC2;
+    color: #1E6F3D;
+}
+
+.alert-danger {
+    background-color: #FDF2F2;
+    border-color: #E5A9A9;
+    color: #9B2C2C;
+}
+
+.alert-warning {
+    background-color: #FFF8E6;
+    border-color: #E6C875;
+    color: #7A5800;
+}
+
+/* =========================================
+   CARTELERA
+   ========================================= */
+
+.cartelera-page {
+    width: 100%;
+    padding-top: 20px;
+    padding-bottom: 30px;
+}
+
+/* Encabezado */
+
+.cartelera-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+    .cartelera-header h1 {
+        color: var(--accent-hover);
+        font-size: 2rem;
+        font-weight: 700;
+        margin-bottom: 10px;
+    }
+
+    .cartelera-header p {
+        color: var(--text-muted);
+        font-size: 1rem;
+    }
+
+/* Tarjetas de películas */
+
+.movie-card {
+    background-color: #FFFFFF !important;
+    border: 1px solid var(--border-subtle) !important;
+    border-radius: 5px !important;
+    box-shadow: none !important;
+}
+
+/* Póster */
+
+.movie-poster-container {
+    width: 100%;
+    height: 320px;
+    background-color: var(--bg-elevated);
+    overflow: hidden;
+}
+
+.movie-poster {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.movie-no-poster {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-muted);
+}
+
+/* Información de película */
+
+.movie-info {
+    padding: 15px !important;
+}
+
+.movie-title {
+    color: var(--text-main);
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.movie-metadata {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 10px;
+}
+
+    .movie-metadata span {
+        color: var(--text-muted);
+        font-size: 0.75rem;
+    }
+
+.movie-synopsis {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    line-height: 1.5;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* Funciones */
+
+.movie-functions {
+    background-color: var(--bg-elevated) !important;
+    border-top: 1px solid var(--border-subtle) !important;
+    padding: 15px !important;
+}
+
+.functions-title {
+    color: var(--accent-hover);
+    font-size: 0.9rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.functions-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.function-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding: 10px;
+    background-color: #FFFFFF;
+    border: 1px solid var(--border-subtle);
+    border-radius: 4px;
+}
+
+.function-details {
+    min-width: 0;
+}
+
+.function-date,
+.function-extra {
+    color: var(--text-muted);
+    font-size: 0.78rem;
+}
+
+.function-time {
+    color: var(--text-main);
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.btn-buy {
+    background-color: var(--accent-primary) !important;
+    border-color: var(--accent-primary) !important;
+    color: #FFFFFF !important;
+    font-size: 0.8rem;
+    padding: 6px 12px;
+    border-radius: 4px;
+}
+
+    .btn-buy:hover {
+        background-color: var(--accent-hover) !important;
+        border-color: var(--accent-hover) !important;
+    }
+
+/* Sin funciones */
+
+.no-functions {
+    padding: 10px;
+    background-color: #FFFFFF;
+    border: 1px solid var(--border-subtle);
+    border-radius: 4px;
+    color: #A94442;
+    font-size: 0.85rem;
+}
+
+/* Catálogo vacío */
+
+.empty-catalog {
+    background-color: #FFFFFF;
+    border: 1px solid var(--border-subtle);
+    padding: 30px;
+    text-align: center;
+}
+
+    .empty-catalog h4 {
+        color: var(--accent-hover);
+    }
+
+    .empty-catalog p {
+        color: var(--text-muted);
+    }
+
+/* =========================================
+   RESPONSIVE
+   ========================================= */
+
+@media (max-width: 768px) {
+    .table {
+        font-size: 0.85rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .cartelera-header h1 {
+        font-size: 1.6rem;
+    }
+
+    .movie-poster-container {
+        height: 300px;
+    }
+
+    .movie-title {
+        font-size: 1rem;
+    }
+
+    .function-item {
+        padding: 8px;
+    }
+}

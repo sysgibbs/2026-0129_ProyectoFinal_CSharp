@@ -1,0 +1,74 @@
+﻿@model CineMVC.Models.Venta
+@{
+    ViewData["Title"] = "Ticket de Venta";
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+            <div class="card shadow-lg border-0" style="font-family: 'Courier New', Courier, monospace;">
+                <div class="card-body text-center p-4">
+                    
+                    <h3 class="fw-bold mb-0">CINEMVC</h3>
+                    <p class="mb-1">¡Disfruta la función!</p>
+                    <hr style="border-top: 2px dashed #000;" />
+
+                    <div class="text-start mb-3">
+                        <p class="mb-1"><strong>Ticket:</strong> @Model.CodigoConfirmacion</p>
+                        <p class="mb-1"><strong>Fecha:</strong> @Model.FechaVenta.ToString("dd/MM/yyyy hh:mm tt")</p>
+                        <p class="mb-1"><strong>Cliente:</strong> @Model.Cliente.Persona.Nombre @Model.Cliente.Persona.Apellido</p>
+                        <p class="mb-1"><strong>Cajero:</strong> @Model.Empleado.Persona.Nombre</p>
+                        <p class="mb-1"><strong>Pago:</strong> @Model.MetodoPago</p>
+                    </div>
+
+                    <hr style="border-top: 1px dashed #000;" />
+                    
+                    <h5 class="fw-bold">PELÍCULA</h5>
+                    <p class="mb-1">@Model.Entradas.FirstOrDefault()?.Funcion.Pelicula.Titulo</p>
+                    <p class="small mb-3">
+                        @Model.Entradas.FirstOrDefault()?.Funcion.FechaHora.ToString("dd/MM/yyyy hh:mm tt")
+                        | @Model.Entradas.FirstOrDefault()?.Funcion.Sala.Nombre
+                    </p>
+
+                    <hr style="border-top: 1px dashed #000;" />
+
+                    <table class="table table-sm table-borderless text-start mb-0">
+                        <thead>
+                            <tr>
+                                <th>Asiento</th>
+                                <th class="text-end">Precio</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var entrada in Model.Entradas)
+                            {
+                                <tr>
+                                    <td>@entrada.Asiento</td>
+                                    <td class="text-end">@entrada.Precio.ToString("C")</td>
+                                </tr>
+                            }
+                        </tbody>
+                        <tfoot>
+                            <tr>
+                                <th class="fs-5 pt-3">TOTAL</th>
+                                <th class="text-end fs-5 pt-3">@Model.MontoTotal.ToString("C")</th>
+                            </tr>
+                        </tfoot>
+                    </table>
+
+                    <hr style="border-top: 2px dashed #000;" />
+                    
+                    <p class="small text-muted mb-0">Gracias por su compra<br />Conserve este ticket</p>
+                </div>
+            </div>
+
+            <!-- Botones de acción -->
+            <div class="text-center mt-4 d-print-none">
+                <button onclick="window.print()" class="btn btn-primary btn-lg px-5">
+                    🖨️ Imprimir / Guardar PDF
+                </button>
+                <a asp-action="Index" class="btn btn-outline-secondary btn-lg ms-2">Volver a Ventas</a>
+            </div>
+        </div>
+    </div>
+</div>

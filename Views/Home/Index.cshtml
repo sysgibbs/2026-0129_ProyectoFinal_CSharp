@@ -1,8 +1,138 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+﻿@model IEnumerable<CineMVC.ViewModels.CarteleraViewModel>
+
+@{
+    ViewData["Title"] = "Cartelera";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+<section class="cartelera-page">
+
+    <!-- ENCABEZADO -->
+    <div class="cartelera-header text-center">
+        <span class="cartelera-subtitle">BIENVENIDO A</span>
+
+        <h1>Cartelera LumiereCine</h1>
+
+        <p>
+            Descubre nuestras películas y reserva tus boletos favoritos.
+        </p>
+    </div>
+
+    <!-- PELÍCULAS -->
+    @if (Model != null && Model.Any())
+    {
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+
+            @foreach (var item in Model)
+            {
+                <div class="col">
+
+                    <div class="card movie-card h-100">
+
+                        <!-- PÓSTER -->
+                        <div class="movie-poster-container">
+
+                            @if (!string.IsNullOrEmpty(item.Pelicula.ImagenUrl))
+                            {
+                                <img src="@item.Pelicula.ImagenUrl"
+                                     class="movie-poster"
+                                     alt="Póster de @item.Pelicula.Titulo"
+                                     loading="lazy" />
+                            }
+                            else
+                            {
+                                <div class="movie-no-poster">
+                                    <span>Sin póster disponible</span>
+                                </div>
+                            }
+
+                        </div>
+
+                        <!-- INFORMACIÓN -->
+                        <div class="card-body movie-info">
+
+                            <h4 class="movie-title">
+                                @item.Pelicula.Titulo
+                            </h4>
+
+                            <div class="movie-metadata">
+                                <span>@item.Pelicula.DuracionMin min</span>
+                                <span>@item.Pelicula.Genero</span>
+                                <span>@item.Pelicula.Clasificacion</span>
+                            </div>
+
+                            <p class="movie-synopsis">
+                                @item.Pelicula.Sinopsis
+                            </p>
+
+                        </div>
+
+                        <!-- FUNCIONES -->
+                        <div class="card-footer movie-functions">
+
+                            <h6 class="functions-title">
+                                <span>Funciones disponibles</span>
+                            </h6>
+
+                            @if (item.Funciones.Any())
+                            {
+                                <div class="functions-list">
+
+                                    @foreach (var funcion in item.Funciones)
+                                    {
+                                        <div class="function-item">
+
+                                            <div class="function-details">
+
+                                                <div class="function-date">
+                                                    @funcion.FechaHora.ToString("dd/MM/yyyy")
+                                                </div>
+
+                                                <div class="function-time">
+                                                    @funcion.FechaHora.ToString("hh:mm tt")
+                                                </div>
+
+                                                <div class="function-extra">
+                                                    @funcion.Sala.Nombre
+                                                    ·
+                                                    @funcion.PrecioBase.ToString("C")
+                                                </div>
+
+                                            </div>
+
+                                            <a asp-controller="Home"
+                                               asp-action="Comprar"
+                                               asp-route-funcionId="@funcion.Id"
+                                               class="btn btn-primary btn-buy">
+                                                Comprar
+                                            </a>
+
+                                        </div>
+                                    }
+
+                                </div>
+                            }
+                            else
+                            {
+                                <div class="no-functions">
+                                    <span>No hay funciones disponibles.</span>
+                                </div>
+                            }
+
+                        </div>
+
+                    </div>
+
+                </div>
+            }
+
+        </div>
+    }
+    else
+    {
+        <div class="empty-catalog">
+            <h4>No hay películas disponibles</h4>
+            <p>Pronto tendremos nuevas películas en cartelera.</p>
+        </div>
+    }
+
+</section>

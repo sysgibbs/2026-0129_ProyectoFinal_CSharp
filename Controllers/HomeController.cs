@@ -1,25 +1,125 @@
+using CineMVC.Data;
 using CineMVC.Models;
+using CineMVC.Services.Interfaces;
+using CineMVC.ViewModels;
 using Microsoft.AspNetCore.Mvc;
-using System.Diagnostics;
+using Microsoft.EntityFrameworkCore;
 
 namespace CineMVC.Controllers
 {
     public class HomeController : Controller
     {
-        public IActionResult Index()
+        private readonly IPeliculaService _peliculaService;
+        private readonly IFuncionService _funcionService;
+        private readonly IPersonaService _personaService;
+        private readonly IClienteService _clienteService;
+        private readonly IVentaService _ventaService;
+        private readonly ApplicationDbContext _context;
+
+        public HomeController(IPeliculaService peliculaService, IFuncionService funcionService,
+            IPersonaService personaService, IClienteService clienteService,
+            IVentaService ventaService, ApplicationDbContext context)
         {
-            return View();
+            _peliculaService = peliculaService;
+            _funcionService = funcionService;
+            _personaService = personaService;
+            _clienteService = clienteService;
+            _ventaService = ventaService;
+            _context = context;
         }
 
-        public IActionResult Privacy()
+        public async Task<IActionResult> Index()
         {
-            return View();
+            var peliculas = await _peliculaService.GetAllAsync();
+            var funciones = await _funcionService.GetAllAsync();
+
+            var cartelera = peliculas
+                .Where(p => p.Activa)
+                .Select(p => new CarteleraViewModel
+                {
+                    Pelicula = p,
+                    Funciones = funciones
+                        .Where(f => f.PeliculaId == p.Id && f.Activa && f.FechaHora >= DateTime.Now)
+                        .OrderBy(f => f.FechaHora)
+                        .ToList()
+                })
+                .ToList();
+
+            return View(cartelera);
         }
 
-        [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
-        public IActionResult Error()
+        public async Task<IActionResult> Comprar(int funcionId)
         {
-            return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
+            var funcion = await _funcionService.GetByIdAsync(funcionId);
+            if (funcion == null) return NotFound();
+
+            var model = new VentaInvitadoViewModel
+            {
+                FuncionId = funcion.Id,
+                PeliculaTitulo = funcion.Pelicula.Titulo,
+                PrecioBase = funcion.PrecioBase
+            };
+            return View(model);
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Comprar(VentaInvitadoViewModel model)
+        {
+            if (!ModelState.IsValid) return View(model);
+
+            try
+            {
+                // 1. Crear o buscar Persona por Email
+                var personas = await _personaService.GetAllAsync();
+                var persona = personas.FirstOrDefault(p => p.Email == model.Email);
+
+                if (persona == null)
+                {
+                    persona = new Persona
+                    {
+                        Nombre = model.Nombre,
+                        Apellido = model.Apellido,
+                        Email = model.Email,
+                        Telefono = model.Telefono
+                    };
+                    await _personaService.CreateAsync(persona);
+                }
+
+                // 2. Crear o buscar Cliente
+                var clientes = await _clienteService.GetAllAsync();
+                var cliente = clientes.FirstOrDefault(c => c.PersonaId == persona.Id);
+
+                if (cliente == null)
+                {
+                    cliente = new Cliente { PersonaId = persona.Id, FechaRegistro = DateTime.Now };
+                    await _clienteService.CreateAsync(cliente);
+                }
+
+                // 3. BUSCAMOS UN EMPLEADO REAL
+                var empleado = await _context.Empleados.FirstOrDefaultAsync();
+                if (empleado == null)
+                {
+                    throw new Exception("No hay empleados en el sistema. Contacte al administrador.");
+                }
+
+                // 4. Procesar la Venta
+                var venta = await _ventaService.RegistrarVentaAsync(
+                    cliente.Id,
+                    empleado.Id, // Usamos el ID del empleado real
+                    model.FuncionId,
+                    model.AsientosTexto,
+                    "Tarjeta (Web)");
+
+                // 5. Redirigir al Ticket
+                return RedirectToAction("Ticket", "Ventas", new { id = venta.Id });
+            }
+            catch (Exception ex)
+            {
+                // Si el asiento está realmente ocupado o hay otro error, lo muestra aquí
+                ModelState.AddModelError("", ex.Message);
+                return View(model);
+            }
         }
     }
 }

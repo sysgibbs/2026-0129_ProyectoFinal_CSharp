@@ -57,23 +57,21 @@ namespace CineMVC.Controllers
 
             try
             {
-                // Obtener el empleado logueado
                 var user = await _userManager.GetUserAsync(User);
                 if (user == null) throw new Exception("Usuario no autenticado.");
 
                 var empleado = await _context.Empleados.FirstOrDefaultAsync(e => e.ApplicationUserId == user.Id);
-                int empleadoId = empleado?.Id ?? 1;
+                if (empleado == null) throw new Exception("El usuario logueado no está vinculado a un empleado.");
 
-                // AHORA PASAMOS model.MetodoPago COMO QUINTO PARÁMETRO
                 var venta = await _ventaService.RegistrarVentaAsync(
                     model.ClienteId,
-                    empleadoId,
+                    empleado.Id,
                     model.FuncionId,
                     model.AsientosTexto,
                     model.MetodoPago);
 
-                TempData["Exito"] = $"Venta registrada. Código: {venta.CodigoConfirmacion}. Total: {venta.MontoTotal.ToString("C")}";
-                return RedirectToAction(nameof(Index));
+                // REDIRIGE AL TICKET
+                return RedirectToAction(nameof(Ticket), new { id = venta.Id });
             }
             catch (Exception ex)
             {
@@ -82,6 +80,22 @@ namespace CineMVC.Controllers
                 model.FuncionesDisponibles = await ObtenerFuncionesAsync();
                 return View(model);
             }
+        }
+
+        // NUEVO MÉTODO PARA MOSTRAR EL TICKET
+        [AllowAnonymous]
+        public async Task<IActionResult> Ticket(int id)
+        {
+            var venta = await _context.Ventas
+                .Include(v => v.Cliente).ThenInclude(c => c.Persona)
+                .Include(v => v.Empleado).ThenInclude(e => e.Persona)
+                .Include(v => v.Entradas).ThenInclude(en => en.Funcion).ThenInclude(f => f.Pelicula)
+                .Include(v => v.Entradas).ThenInclude(en => en.Funcion).ThenInclude(f => f.Sala)
+                .FirstOrDefaultAsync(v => v.Id == id);
+
+            if (venta == null) return NotFound();
+
+            return View(venta);
         }
 
         private async Task<IEnumerable<SelectListItem>> ObtenerClientesAsync()

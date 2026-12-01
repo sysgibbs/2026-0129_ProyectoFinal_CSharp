@@ -1,0 +1,79 @@
+﻿@model CineMVC.ViewModels.VentaInvitadoViewModel
+@{
+    ViewData["Title"] = "Comprar Boletos";
+}
+
+<div class="container mt-5 text-light">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card bg-dark border-secondary shadow-lg">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0">🎟️ Compra de Boletos - Invitado</h4>
+                </div>
+                <div class="card-body">
+                    <h5 class="text-warning mb-3">Película: @Model.PeliculaTitulo</h5>
+                    <p class="text-muted">Precio por boleto: <strong>@Model.PrecioBase.ToString("C")</strong></p>
+                    
+                    <form asp-action="Comprar" method="post">
+                        <input type="hidden" asp-for="FuncionId" />
+                        <input type="hidden" asp-for="PeliculaTitulo" />
+                        <input type="hidden" asp-for="PrecioBase" />
+                        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Nombre" class="form-label"></label>
+                                <input asp-for="Nombre" class="form-control" />
+                                <span asp-validation-for="Nombre" class="text-danger"></span>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Apellido" class="form-label"></label>
+                                <input asp-for="Apellido" class="form-control" />
+                                <span asp-validation-for="Apellido" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Email" class="form-label"></label>
+                            <input asp-for="Email" class="form-control" />
+                            <span asp-validation-for="Email" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Telefono" class="form-label"></label>
+                            <input asp-for="Telefono" class="form-control" />
+                            <span asp-validation-for="Telefono" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="AsientosTexto" class="form-label"></label>
+                            <input asp-for="AsientosTexto" class="form-control" placeholder="Ej: A1, A2" />
+                            <span asp-validation-for="AsientosTexto" class="text-danger"></span>
+                        </div>
+
+                        <hr class="border-secondary" />
+                        <h6 class="text-warning">Método de Pago</h6>
+                        <div class="mb-3">
+                            <label asp-for="TarjetaSimulada" class="form-label"></label>
+                            <input asp-for="TarjetaSimulada" class="form-control" placeholder="0000 0000 0000 0000" />
+                            <span asp-validation-for="TarjetaSimulada" class="text-danger"></span>
+                            <small class="text-muted">Simulación de pago. No se realizará ningún cargo real.</small>
+                        </div>
+
+                        <div class="d-grid gap-2 mt-4">
+                            <button type="submit" class="btn btn-primary btn-lg">Pagar y Generar Ticket</button>
+                            <a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+}
