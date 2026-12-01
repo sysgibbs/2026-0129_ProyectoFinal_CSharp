@@ -22,7 +22,7 @@ builder.Services.AddDatabaseDeveloperPageExceptionFilter();
 // Configuramos el sistema de autenticación y autorización (Identity) con nuestra clase personalizada ApplicationUser
 builder.Services.AddDefaultIdentity<ApplicationUser>(options
 => options.SignIn.RequireConfirmedAccount = true) // Exigimos que el usuario confirme su cuenta para poder iniciar sesión
-    .AddRoles() // Habilitamos el manejo de roles (ej. Admin, Empleado)
+    .AddRoles<IdentityRole>() // Habilitamos el manejo de roles (ej. Admin, Empleado)
     .AddEntityFrameworkStores<ApplicationDbContext>(); // Indicamos que los usuarios y roles se guarden en nuestra base de datos
 
 // Registramos nuestros servicios con ciclo de vida "Scoped" (se crea una instancia nueva por cada petición HTTP).
