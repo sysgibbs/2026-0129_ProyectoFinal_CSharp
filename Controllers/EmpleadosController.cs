@@ -73,7 +73,11 @@ namespace CineMVC.Controllers
             }
 
             // 3. Asignar el Rol seleccionado
-            await _userManager.AddToRoleAsync(user, model.Rol);
+            var roleResult = await _userManager.AddToRoleAsync(user, model.Rol);
+            if (!roleResult.Succeeded)
+            {
+                throw new Exception("No se pudo asignar el rol al usuario.");
+            }
 
             // 4. Crear el Empleado
             var empleado = new Empleado

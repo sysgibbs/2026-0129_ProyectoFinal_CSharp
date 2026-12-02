@@ -73,7 +73,16 @@ namespace CineMVC.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
-            await _peliculaService.DeleteAsync(id);
+            try
+            {
+                await _peliculaService.DeleteAsync(id);
+                TempData["Exito"] = "Película eliminada correctamente.";
+            }
+            catch (Exception)
+            {
+               
+                TempData["Error"] = "No se puede eliminar la película porque tiene funciones programadas en la cartelera. Puedes editarla y desactivarla en su lugar.";
+            }
             return RedirectToAction(nameof(Index));
         }
     }

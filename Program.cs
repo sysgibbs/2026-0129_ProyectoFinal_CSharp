@@ -1,4 +1,3 @@
-// Importamos los espacios de nombres necesarios para la base de datos, seguridad (Identity) y nuestros servicios
 using CineMVC.Data;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;

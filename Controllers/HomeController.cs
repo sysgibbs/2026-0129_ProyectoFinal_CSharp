@@ -96,17 +96,20 @@ namespace CineMVC.Controllers
                     await _clienteService.CreateAsync(cliente);
                 }
 
-                // 3. BUSCAMOS UN EMPLEADO REAL
-                var empleado = await _context.Empleados.FirstOrDefaultAsync();
-                if (empleado == null)
+                // 3. BUSCAMOS ESPECÍFICAMENTE AL EMPLEADO VIRTUAL "MÁQUINA"
+                var maquinaEmpleado = await _context.Empleados
+                    .Include(e => e.Persona)
+                    .FirstOrDefaultAsync(e => e.Persona.Email == "maquina@cine.com");
+
+                if (maquinaEmpleado == null)
                 {
-                    throw new Exception("No hay empleados en el sistema. Contacte al administrador.");
+                    throw new Exception("No se encontró el empleado virtual 'maquina@cine.com' en el sistema.");
                 }
 
                 // 4. Procesar la Venta
                 var venta = await _ventaService.RegistrarVentaAsync(
                     cliente.Id,
-                    empleado.Id, // Usamos el ID del empleado real
+                    maquinaEmpleado.Id, // <-- Usamos el ID de la Máquina
                     model.FuncionId,
                     model.AsientosTexto,
                     "Tarjeta (Web)");

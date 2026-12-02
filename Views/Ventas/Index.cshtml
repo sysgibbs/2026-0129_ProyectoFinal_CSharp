@@ -22,7 +22,7 @@
             <th>Fecha</th>
             <th>Cliente</th>
             <th>Empleado</th>
-            <th>Método</th> <!-- NUEVA COLUMNA -->
+            <th>Método</th> 
             <th>Monto Total</th>
             <th>Estado</th>
         </tr>
@@ -44,7 +44,7 @@
                     {
                         <span class="badge bg-secondary">@item.MetodoPago</span>
                     }
-                </td> <!-- NUEVO DATO -->
+                </td> 
                 <td>@item.MontoTotal.ToString("C")</td>
                 <td>
                     @if (item.Estado.ToString() == "Pagado")

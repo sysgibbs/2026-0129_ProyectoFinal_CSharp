@@ -60,8 +60,13 @@ namespace CineMVC.Controllers
                 var user = await _userManager.GetUserAsync(User);
                 if (user == null) throw new Exception("Usuario no autenticado.");
 
+                // Buscamos el empleado EXACTAMENTE vinculado a tu cuenta
                 var empleado = await _context.Empleados.FirstOrDefaultAsync(e => e.ApplicationUserId == user.Id);
-                if (empleado == null) throw new Exception("El usuario logueado no está vinculado a un empleado.");
+
+                if (empleado == null)
+                {
+                    throw new Exception("El usuario logueado no está vinculado a un empleado.");
+                }
 
                 var venta = await _ventaService.RegistrarVentaAsync(
                     model.ClienteId,
@@ -70,7 +75,6 @@ namespace CineMVC.Controllers
                     model.AsientosTexto,
                     model.MetodoPago);
 
-                // REDIRIGE AL TICKET
                 return RedirectToAction(nameof(Ticket), new { id = venta.Id });
             }
             catch (Exception ex)
@@ -82,7 +86,7 @@ namespace CineMVC.Controllers
             }
         }
 
-        // NUEVO MÉTODO PARA MOSTRAR EL TICKET
+        // Mostrar el ticket
         [AllowAnonymous]
         public async Task<IActionResult> Ticket(int id)
         {
