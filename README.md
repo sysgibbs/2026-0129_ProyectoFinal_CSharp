@@ -27,4 +27,4 @@ Este sistema resuelve la automatización de la taquilla de un cine: administraci
 
 
 ## Video explicativo del proyecto:
-[Ver video](https://www.youtube.com/watch?v=GhQdlIFylQ8&t=12301s)
+[Ver video](https://youtu.be/dxspFp8Yoro)

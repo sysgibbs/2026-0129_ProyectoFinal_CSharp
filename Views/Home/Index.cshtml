@@ -1,4 +1,8 @@
-﻿@model IEnumerable<CineMVC.ViewModels.CarteleraViewModel>
+﻿@* Indica al programa qué clase de C# se le enviara el controlador
+    en este caso CarteleraViewModel con la lista de peliculas, funciones,
+    y formularios a llenar.
+*@
+@model IEnumerable<CineMVC.ViewModels.CarteleraViewModel>
 
 @{
     ViewData["Title"] = "Cartelera";
@@ -22,6 +26,12 @@
     {
         <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
 
+            @* Crea un buce para la creacion de tablas o listas dinamicas
+                Este recorre la lista enviada por el controlador y genera una 
+                fila HTML <tr> por cada registro que se encuentre en 
+                la base de datos.
+            *@
+
             @foreach (var item in Model)
             {
                 <div class="col">
@@ -31,6 +41,10 @@
                         <!-- PÓSTER -->
                         <div class="movie-poster-container">
 
+                            @* Condicional de seguridad para la interfaz, SI NO esta vacia
+                               o Existe, entonces entonces mostrara la imagen de la pelicula
+                            *@
+
                             @if (!string.IsNullOrEmpty(item.Pelicula.ImagenUrl))
                             {
                                 <img src="@item.Pelicula.ImagenUrl"
@@ -38,6 +52,7 @@
                                      alt="Póster de @item.Pelicula.Titulo"
                                      loading="lazy" />
                             }
+                            @*  Si no mostrara el mensaje Sin poster disponible *@
                             else
                             {
                                 <div class="movie-no-poster">

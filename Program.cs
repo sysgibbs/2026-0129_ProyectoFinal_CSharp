@@ -4,21 +4,26 @@ using Microsoft.EntityFrameworkCore;
 using CineMVC.Services.Interfaces;
 using CineMVC.Services.Implementations;
 
-// Inicializamos el constructor de la aplicación web, que se encarga de configurar los servicios y el entorno
+// Inicializamos el constructor o la instancia de la clase de la
+// aplicación web, que se encarga de configurar los servicios y el entorno web
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
-// Obtenemos la cadena de conexión desde appsettings.json; si no existe, lanzamos un error para evitar fallos silenciosos
+// Se agregan los servicios a la .
+// Obtenemos la cadena de conexión desde appsettings.json;
+// si no existe, lanzamos un error para evitar fallos silenciosos
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection") ?? throw new InvalidOperationException("Connection string 'DefaultConnection' not found.");
 
-// Registramos nuestro ApplicationDbContext en el contenedor de dependencias usando SQL Server
+// Registramos nuestro ApplicationDbContext en
+// el contenedor de dependencias usando SQL Server
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseSqlServer(connectionString));
 
-// Agregamos un filtro para mostrar páginas de error detalladas sobre migraciones cuando estamos en desarrollo
+// Agregamos un filtro para mostrar páginas de error
+// detalladas sobre migraciones cuando estamos en desarrollo
 builder.Services.AddDatabaseDeveloperPageExceptionFilter();
 
-// Configuramos el sistema de autenticación y autorización (Identity) con nuestra clase personalizada ApplicationUser
+// Configuramos el sistema de autenticación y autorización
+// (Identity) con nuestra clase personalizada ApplicationUser
 builder.Services.AddDefaultIdentity<ApplicationUser>(options
 => options.SignIn.RequireConfirmedAccount = true) // Exigimos que el usuario confirme su cuenta para poder iniciar sesión
     .AddRoles<IdentityRole>() // Habilitamos el manejo de roles (ej. Admin, Empleado)
